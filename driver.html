@@ -1,133 +1,942 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Orderan Masuk - Mobil Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- KODE ANTI-CACHE UNTUK MEMAKSA HP MEMBACA VERSI TERBARU -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Driver - Mobil Online</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-        .app-container { max-width: 480px; margin: 0 auto; background-color: #f8fafc; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        .app-container { max-width: 480px; margin: 0 auto; background-color: #f8fafc; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); position: relative; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <div class="app-container pb-10">
+<div class="app-container">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: REGISTRASI DRIVER BARU             -->
+    <!-- ========================================== -->
+    <div id="view-register" class="hidden min-h-screen bg-gray-900 flex flex-col justify-center px-6 py-10 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-red-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -ml-20 -mb-20"></div>
         
-        <!-- Header -->
-        <div class="bg-gray-900 text-white p-5 text-center rounded-b-3xl shadow-lg relative overflow-hidden">
-            <div class="absolute -right-5 -top-5 opacity-10">
-                <i class="fas fa-car text-[100px]"></i>
-            </div>
-            <div class="relative z-10">
-                <h1 class="font-black text-xl uppercase tracking-widest text-yellow-400 drop-shadow-md"><i class="fas fa-bell animate-bounce"></i> Orderan Baru</h1>
-                <p class="text-xs text-gray-300 mt-1">Harap respons cepat sebelum diambil orang lain!</p>
-            </div>
-        </div>
-
-        <div class="p-5 mt-2">
-            
-            <!-- Detail Rute -->
-            <div class="bg-white rounded-2xl shadow-sm p-5 border-l-[6px] border-blue-500 mb-4 relative">
-                <p class="text-[10px] text-gray-400 font-bold tracking-wider mb-1 uppercase">Titik Penjemputan</p>
-                <p class="font-bold text-gray-800 text-lg leading-tight" id="valJemput">Memuat data...</p>
+        <div class="relative z-10">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fas fa-car text-3xl text-gray-900"></i>
+                </div>
+                <h1 class="text-2xl font-black text-white">Halo, Mitra Driver!</h1>
+                <p class="text-gray-400 text-sm mt-2">Daftarkan diri Anda untuk mulai menerima orderan.</p>
             </div>
             
-            <div class="bg-white rounded-2xl shadow-sm p-5 border-l-[6px] border-red-500 mb-5 relative">
-                <p class="text-[10px] text-gray-400 font-bold tracking-wider mb-1 uppercase">Lokasi Tujuan</p>
-                <p class="font-bold text-gray-800 text-lg leading-tight" id="valTujuan">Memuat data...</p>
-            </div>
-
-            <!-- Jarak & Harga Ringkas -->
-            <div class="flex gap-4 mb-6">
-                <div class="bg-white rounded-2xl shadow-sm p-4 flex-1 text-center border border-gray-100">
-                    <p class="text-[11px] text-gray-500 font-bold uppercase">Jarak Tempuh</p>
-                    <p class="font-black text-2xl text-gray-800 mt-1" id="valJarak">0 <span class="text-sm">KM</span></p>
-                </div>
-                <div class="bg-white rounded-2xl shadow-sm p-4 flex-1 text-center border border-gray-100">
-                    <p class="text-[11px] text-gray-500 font-bold uppercase">Tarif Total</p>
-                    <p class="font-black text-xl text-red-600 mt-1" id="valTarif">Rp 0</p>
-                </div>
-            </div>
-
-            <!-- Box Transparansi Keuangan (Hitungan 10%) -->
-            <div class="bg-[#fefce8] border border-yellow-200 rounded-2xl p-5 mb-8 shadow-inner">
-                <div class="flex items-center gap-2 mb-4 border-b border-yellow-200 pb-3">
-                    <i class="fas fa-wallet text-yellow-600"></i>
-                    <h3 class="font-bold text-gray-800 text-sm">Rincian Pendapatan</h3>
-                </div>
-                
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs text-gray-600 font-medium">Uang dari Pelanggan</span>
-                    <span class="text-sm font-bold text-gray-800" id="valTarif2">Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs text-red-500 font-semibold bg-red-50 px-2 py-1 rounded">Potongan Admin (10%)</span>
-                    <span class="text-sm font-bold text-red-500" id="valPotongan">- Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center mt-4 pt-3 border-t border-yellow-200 border-dashed">
-                    <span class="text-sm font-bold text-green-700 uppercase">Bersih Untuk Anda (90%)</span>
-                    <span class="text-2xl font-black text-green-600 tracking-tighter" id="valBersih">Rp 0</span>
+            <div class="bg-white rounded-2xl p-6 shadow-2xl">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nama Lengkap (Sesuai KTP)</label>
+                        <input type="text" id="regNama" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:border-blue-500 outline-none" placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nama Panggilan / Inisial</label>
+                        <input type="text" id="regInisial" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:border-blue-500 outline-none" placeholder="Contoh: Pak Budi">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Jenis & Warna Mobil</label>
+                        <input type="text" id="regMobil" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:border-blue-500 outline-none" placeholder="Contoh: Avanza Putih">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nomor Plat</label>
+                        <input type="text" id="regPlat" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:border-blue-500 outline-none uppercase" placeholder="Contoh: DP 1234 XX">
+                    </div>
+                    <button onclick="simpanRegistrasi()" class="w-full bg-blue-600 text-white font-black py-4 rounded-xl shadow-lg hover:bg-blue-700 active:scale-95 transition mt-4">
+                        SIMPAN & MULAI NARIK <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
                 </div>
             </div>
-
-            <!-- Tombol Konfirmasi WA -->
-            <button onclick="ambilOrderan()" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl shadow-[0_8px_20px_rgba(34,197,94,0.3)] hover:bg-green-600 active:scale-95 transition-all flex items-center justify-center gap-3 text-lg">
-                <i class="fab fa-whatsapp text-3xl"></i> SAYA AMBIL ORDERAN INI
-            </button>
-            <p class="text-[10px] text-center text-gray-400 mt-3">Tombol ini akan mengirim pesan konfirmasi ke nomor WA Admin Pusat.</p>
         </div>
     </div>
 
-    <script>
-        // GANTI DENGAN NOMOR WA ANDA (Sebagai penerima laporan dari driver)
-        const NOMOR_WA_ADMIN = "6282122227535"; 
+    <!-- ========================================== -->
+    <!-- VIEW 2: BURSA ORDERAN (DAFTAR TUNGGU)      -->
+    <!-- ========================================== -->
+    <div id="view-bursa" class="hidden pb-10">
+        <div class="bg-gray-900 text-white rounded-b-3xl shadow-lg overflow-hidden sticky top-0 z-50">
+            <div class="p-5 text-center">
+                <h1 class="font-black text-xl text-yellow-400 tracking-widest uppercase">Bursa Orderan</h1>
+                <p class="text-xs text-gray-400 mt-1" id="headerNamaDriver">Menunggu memuat data...</p>
+            </div>
+        </div>
 
-        function formatRupiah(angka) { return "Rp " + angka.toLocaleString('id-ID'); }
+        <div class="p-4">
+            <button onclick="bukaDompet()" class="w-full mb-5 bg-gradient-to-r from-blue-600 to-blue-800 text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 hover:shadow-xl transition">
+                <i class="fas fa-wallet text-xl"></i> LIHAT PENDAPATAN SAYA
+            </button>
 
-        let dataJemput = "", dataTujuan = "", dataJarak = 0, dataTarif = 0;
-
-        // Saat halaman dimuat, baca URL Ajaib
-        window.onload = function() {
-            const params = new URLSearchParams(window.location.search);
+            <div class="flex justify-between items-center mb-4 px-1">
+                <h2 class="text-sm font-bold text-gray-700 uppercase tracking-wider"><i class="fas fa-satellite-dish text-blue-500"></i> Radar Orderan Baru</h2>
+                <span class="flex h-3 w-3 relative">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                </span>
+            </div>
             
-            dataJemput = params.get('j') || "Tidak diketahui";
-            dataTujuan = params.get('t') || "Tidak diketahui";
-            dataJarak = parseFloat(params.get('km')) || 0;
-            dataTarif = parseInt(params.get('rp')) || 0;
+            <div id="daftarOrderanDriver" class="space-y-4">
+                <p class="text-xs text-gray-400 text-center italic py-10">Memindai satelit... mencari orderan masuk.</p>
+            </div>
+        </div>
+    </div>
 
-            // Hitung matematika
-            let potonganAdmin = dataTarif * 0.10;
-            let bersihDriver = dataTarif - potonganAdmin;
+    <!-- ========================================== -->
+    <!-- VIEW 3: ORDERAN DIAMBIL (TERKUNCI)         -->
+    <!-- ========================================== -->
+    <div id="view-aktif" class="hidden min-h-screen bg-gray-100 pb-10 relative">
+        <div class="bg-red-600 text-white p-4 text-center rounded-b-3xl shadow-lg relative">
+            <h1 class="font-black text-lg uppercase tracking-widest flex items-center justify-center gap-2">
+                <i class="fas fa-lock"></i> ORDERAN TERKUNCI
+            </h1>
+            <p class="text-[10px] text-red-100 mt-1">Anda tidak bisa melihat orderan lain sebelum menyelesaikannya.</p>
+        </div>
+        
+        <div class="p-4 mt-2">
+            <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-blue-500 mb-4">
+                <p class="text-[10px] text-gray-400 font-bold mb-1 uppercase tracking-wider">Titik Jemput</p>
+                <p class="font-bold text-gray-800 text-lg leading-tight" id="aktifJemput">-</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-red-500 mb-4">
+                <p class="text-[10px] text-gray-400 font-bold mb-1 uppercase tracking-wider">Tujuan Penumpang</p>
+                <p class="font-bold text-gray-800 text-lg leading-tight" id="aktifTujuan">-</p>
+            </div>
 
-            // Tampilkan ke layar web driver
-            document.getElementById('valJemput').innerText = dataJemput;
-            document.getElementById('valTujuan').innerText = dataTujuan;
-            document.getElementById('valJarak').innerHTML = `${dataJarak} <span class="text-sm">KM</span>`;
-            
-            document.getElementById('valTarif').innerText = formatRupiah(dataTarif);
-            document.getElementById('valTarif2').innerText = formatRupiah(dataTarif);
-            
-            document.getElementById('valPotongan').innerText = "- " + formatRupiah(potonganAdmin);
-            document.getElementById('valBersih').innerText = formatRupiah(bersihDriver);
-        };
+            <!-- KARTU KONTAK WHATSAPP PENUMPANG (HANYA MUNCUL SETELAH DI-ACC ADMIN) -->
+            <div id="boxKontakPelanggan" class="hidden bg-green-50 rounded-xl shadow-sm p-4 border-2 border-green-400 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <p class="text-[10px] text-green-700 font-black uppercase tracking-wider"><i class="fab fa-whatsapp mr-1"></i> WhatsApp Pelanggan</p>
+                        <p class="font-black text-gray-900 text-lg tracking-wide mt-0.5" id="aktifNoWaPelanggan">-</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-full bg-green-500 text-white flex items-center justify-center text-xl shadow-md">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </div>
+                <button onclick="chatPelangganWA()" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-3 px-4 rounded-xl shadow-md active:scale-95 transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                    <i class="fab fa-whatsapp text-lg"></i> CHAT PENUMPANG SEKARANG
+                </button>
+            </div>
 
-        // Jika driver menekan tombol ambil
-        function ambilOrderan() {
-            let teksDriver = `Bos Admin, saya siap ambil orderan ini! 🚘
+            <!-- KETERANGAN LENGKAP PENUMPANG -->
+            <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200 mb-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
+                    <span id="aktifTipeBadge" class="text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">Sekali Jalan</span>
+                    <div class="flex items-center gap-2 text-xs font-bold text-gray-600">
+                        <span><i class="fas fa-route text-blue-500 mr-1"></i><span id="aktifJarak">-</span> KM</span>
+                        <span>•</span>
+                        <span><i class="fas fa-users text-green-600 mr-1"></i><span id="aktifPenumpang">-</span></span>
+                    </div>
+                </div>
+                <div class="text-xs text-gray-700 space-y-1.5">
+                    <p><i class="fas fa-clock text-blue-500 w-4"></i> <span class="text-gray-400 font-semibold">Waktu Jemput:</span> <span id="aktifWaktuJemput" class="font-bold text-gray-800">-</span></p>
+                    <p id="aktifBarisPulang" class="hidden"><i class="fas fa-undo-alt text-orange-500 w-4"></i> <span class="text-gray-400 font-semibold">Jadwal Pulang:</span> <span id="aktifJadwalPulang" class="font-bold text-orange-700">-</span></p>
+                    <div id="aktifBoxCatatan" class="hidden bg-amber-50 border border-amber-200 rounded-lg p-2.5 mt-2">
+                        <p class="text-[10px] font-bold text-amber-800 uppercase mb-0.5"><i class="fas fa-comment-dots mr-1"></i> Catatan Penumpang:</p>
+                        <p id="aktifCatatan" class="text-xs font-semibold text-gray-800 whitespace-pre-line">-</p>
+                    </div>
+                </div>
+            </div>
 
-📍 Jemput: ${dataJemput}
-🏁 Tujuan: ${dataTujuan}
-💰 Tarif: ${formatRupiah(dataTarif)}
+            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-8 relative overflow-hidden">
+                <i class="fas fa-money-bill-wave absolute -right-5 -bottom-5 text-6xl text-yellow-200 opacity-50"></i>
+                <h3 class="font-bold text-gray-800 text-sm mb-3 border-b border-yellow-200 pb-2 relative z-10">Rincian Pendapatan</h3>
+                <div class="flex justify-between items-center mb-2 relative z-10">
+                    <span class="text-xs text-gray-600 font-semibold">Tarif Tagihan ke Penumpang</span>
+                    <span class="text-sm font-bold text-gray-800" id="aktifTarif">Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center mb-3 relative z-10">
+                    <span class="text-xs text-red-500 font-bold">Setoran Admin (10%)</span>
+                    <span class="text-sm font-bold text-red-500" id="aktifPotongan">- Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-yellow-200 border-dashed relative z-10">
+                    <span class="text-sm font-black text-green-700 uppercase">Hak Anda (Bersih)</span>
+                    <span class="text-2xl font-black text-green-600" id="aktifBersih">Rp 0</span>
+                </div>
+            </div>
 
-Tolong berikan nomor HP penumpangnya bos.`;
+            <div class="grid grid-cols-2 gap-3 mt-8">
+                <button onclick="batalkanOrderanWA()" class="w-full bg-red-100 text-red-600 font-bold py-4 rounded-xl shadow hover:bg-red-200 active:scale-95 transition border border-red-200 flex flex-col items-center justify-center gap-1">
+                    <i class="fas fa-times-circle text-2xl"></i>
+                    <span class="text-xs uppercase">BATAL (CANCEL)</span>
+                </button>
+                <button onclick="bukaModalQris()" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-green-600 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+                    <i class="fas fa-check-circle text-2xl"></i>
+                    <span class="text-xs uppercase tracking-wider">SELESAI SUKSES!</span>
+                </button>
+            </div>
+            <p class="text-[10px] text-center text-gray-400 mt-4 px-4">Pilih BATAL jika penumpang tidak jadi berangkat. Pilih SELESAI jika penumpang telah sampai di tujuan.</p>
+        </div>
+    </div>
 
-            let urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(teksDriver)}`;
-            window.open(urlWA, '_blank');
+    <!-- ========================================== -->
+    <!-- VIEW 4: DOMPET DIGITAL & RIWAYAT           -->
+    <!-- ========================================== -->
+    <div id="view-dompet" class="hidden pb-10 bg-gray-50 min-h-screen">
+        <div class="bg-blue-600 text-white p-4 flex items-center gap-3 sticky top-0 z-50 shadow-md">
+            <button onclick="tutupDompet()" class="w-8 h-8 bg-blue-700 rounded-full flex items-center justify-center hover:bg-blue-800 transition">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="flex-1">
+                <h1 class="font-bold text-lg">Dompet Digital Saya</h1>
+            </div>
+        </div>
+
+        <div class="p-4 mt-2">
+            <div class="bg-gradient-to-br from-green-500 to-green-700 rounded-2xl shadow-lg p-5 text-white mb-6 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 opacity-10"><i class="fas fa-wallet text-8xl"></i></div>
+                <p class="text-xs font-semibold text-green-100 uppercase tracking-wider mb-1">Pendapatan Bersih (Hari Ini)</p>
+                <h2 class="text-4xl font-black tracking-tighter" id="dompetHariIni">Rp 0</h2>
+                
+                <div class="flex justify-between mt-5 pt-4 border-t border-green-400/30">
+                    <div>
+                        <p class="text-[10px] text-green-100 uppercase">Bulan Ini</p>
+                        <p class="font-bold text-sm" id="dompetBulanIni">Rp 0</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-green-100 uppercase">Tahun Ini</p>
+                        <p class="font-bold text-sm" id="dompetTahunIni">Rp 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-gray-800 text-sm mb-3 border-b border-gray-200 pb-2"><i class="fas fa-history text-blue-500"></i> Riwayat Perjalanan Saya</h3>
+            <div id="dompetRiwayatList" class="space-y-3">
+                <p class="text-xs text-gray-400 text-center italic py-4">Memuat riwayat...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- POP-UP MODAL QRIS ADMIN                    -->
+    <!-- ========================================== -->
+    <div id="modalQris" class="hidden fixed inset-0 bg-gray-900/90 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-blue-600 text-white p-4 text-center">
+                <h3 class="font-bold text-lg">Bayar Setoran Admin</h3>
+            </div>
+            <div class="p-5 text-center">
+                <p class="text-sm text-gray-600 mb-1">Total yang harus ditransfer:</p>
+                <p class="text-4xl font-black text-blue-600 mb-4" id="teksNominalQris">Rp 0</p>
+                
+                <div class="bg-gray-100 rounded-xl p-2 mb-4 mx-auto w-56 h-56 flex items-center justify-center border-2 border-dashed border-blue-300">
+                    <img src="qris.jpg" alt="QRIS Admin" class="w-full h-full object-contain rounded-lg" onerror="this.classList.add('hidden'); document.getElementById('qrisFallback').classList.remove('hidden');">
+                    <div id="qrisFallback" class="hidden text-center p-3">
+                        <i class="fas fa-qrcode text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-[11px] font-bold text-red-500">File qris.jpg belum ditemukan di GitHub.</p>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 mb-5 font-medium">Silakan pilih status pembayaran Anda untuk dilaporkan ke WA Admin.</p>
+
+                <div class="space-y-3">
+                    <button onclick="prosesSelesaiWA('SUDAH TRANSFER')" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-green-600 transition flex justify-center items-center gap-2">
+                        <i class="fas fa-check-circle text-lg"></i> SAYA SUDAH TRANSFER
+                    </button>
+                    <button onclick="prosesSelesaiWA('BELUM / NANTI')" class="w-full bg-white text-gray-700 border-2 border-gray-200 font-bold py-3.5 rounded-xl hover:bg-gray-50 transition">
+                        SAYA TRANSFER NANTI SAJA
+                    </button>
+                    <button onclick="tutupModalQris()" class="w-full text-red-500 text-xs font-bold py-2 hover:underline mt-2">
+                        Tutup & Batal Selesaikan Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- POP-UP WAJIB BACA & CENTANG SEBELUM AMBIL  -->
+    <!-- ========================================== -->
+    <div id="modalKonfirmasiOrder" class="hidden fixed inset-0 bg-gray-900/90 z-[105] flex items-end sm:items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-200">
+            <div id="konfHeader" class="bg-gradient-to-r from-red-600 to-orange-500 text-white p-4 text-center sticky top-0 z-10">
+                <p class="text-[10px] font-black uppercase tracking-widest text-yellow-200"><i class="fas fa-exclamation-triangle mr-1"></i> Tunggu Sebentar!</p>
+                <h3 class="font-black text-lg leading-tight mt-0.5">CEK & PAHAMI ORDERAN DULU</h3>
+                <p class="text-[11px] text-white/90 mt-0.5">Pastikan sanggup sebelum lanjut ke WhatsApp Admin</p>
+            </div>
+
+            <div class="p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-100 p-3 rounded-2xl border border-gray-200">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400 uppercase">Jenis Perjalanan</p>
+                        <p id="konfTipe" class="text-sm font-black text-blue-700 uppercase">-</p>
+                    </div>
+                    <span id="konfBadgeJadwal" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-600 text-white">-</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div id="konfBoxWaktu" class="col-span-2 bg-blue-50 border-2 border-blue-200 rounded-2xl p-3">
+                        <p class="text-[10px] font-bold text-blue-600 uppercase"><i class="fas fa-clock mr-1"></i> Waktu Penjemputan</p>
+                        <p id="konfWaktuJemput" class="text-sm font-black text-gray-900 mt-0.5">-</p>
+                    </div>
+
+                    <div id="konfBoxPulang" class="hidden col-span-2 bg-orange-50 border-2 border-orange-300 rounded-2xl p-3">
+                        <p class="text-[10px] font-black text-orange-700 uppercase"><i class="fas fa-undo-alt mr-1"></i> Jadwal Pulang (PP)</p>
+                        <p id="konfJadwalPulang" class="text-sm font-black text-orange-900 mt-0.5">-</p>
+                    </div>
+
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-center">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase">Penumpang</p>
+                        <p id="konfPenumpang" class="text-sm font-black text-gray-800 mt-0.5">-</p>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-center">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase">Jarak Rute</p>
+                        <p id="konfJarak" class="text-sm font-black text-gray-800 mt-0.5">-</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-3 space-y-2 text-xs">
+                    <div class="flex items-start gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500 mt-1 shrink-0"></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Jemput</p>
+                            <p id="konfJemput" class="font-bold text-gray-800 leading-snug">-</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2 pt-2 border-t border-dashed border-gray-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500 mt-1 shrink-0"></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Tujuan</p>
+                            <p id="konfTujuan" class="font-bold text-gray-800 leading-snug">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="konfBoxCatatan" class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3">
+                    <p class="text-[10px] font-black text-amber-800 uppercase mb-1"><i class="fas fa-bullhorn mr-1"></i> Catatan Khusus Penumpang:</p>
+                    <p id="konfCatatan" class="text-xs font-bold text-gray-900 whitespace-pre-line">-</p>
+                </div>
+
+                <div class="bg-green-50 border border-green-200 rounded-2xl p-3 flex justify-between items-center">
+                    <div>
+                        <p class="text-[10px] font-bold text-green-700 uppercase">Bersih Driver (90%)</p>
+                        <p class="text-[10px] text-gray-500">Tarif total: <span id="konfTarifTotal" class="font-bold text-gray-700">Rp 0</span></p>
+                    </div>
+                    <p id="konfBersih" class="text-2xl font-black text-green-600">Rp 0</p>
+                </div>
+
+                <label id="boxCentangPaham" for="cekPahamOrder" class="flex items-start gap-3 p-3.5 rounded-2xl border-2 border-red-300 bg-red-50 cursor-pointer transition-all select-none">
+                    <input type="checkbox" id="cekPahamOrder" onchange="toggleTombolKonfirmasi()" class="w-5 h-5 mt-0.5 accent-green-600 rounded shrink-0 cursor-pointer">
+                    <span class="text-xs font-bold text-gray-800 leading-snug">
+                        Saya sudah <span class="text-red-600 underline">MEMBACA TELITI</span> jenis perjalanan, jam jemput, jumlah penumpang &amp; catatan di atas, dan saya <strong>SANGGUP</strong> melayani orderan ini.
+                    </span>
+                </label>
+
+                <div class="space-y-2 pt-1">
+                    <button id="btnKonfirmasiLanjutWA" disabled onclick="eksekusiMinatOrderan()" class="w-full bg-gray-300 text-gray-500 font-black py-3.5 rounded-xl cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fas fa-lock"></i> CENTANG KOTAK DI ATAS DULU
+                    </button>
+                    <button onclick="tutupKonfirmasiOrder()" class="w-full text-gray-500 font-bold text-xs py-2.5 hover:text-gray-800 transition">
+                        Kembali / Lihat Orderan Lain
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- POP-UP KONFIRMASI BATAL ORDERAN            -->
+    <!-- ========================================== -->
+    <div id="modalKonfirmasiBatal" class="hidden fixed inset-0 bg-gray-900/90 z-[110] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl p-5 text-center">
+            <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <h3 class="font-black text-lg text-gray-800">Batalkan Orderan Ini?</h3>
+            <p class="text-xs text-gray-500 mt-1 mb-5">Pastikan penumpang benar-benar membatalkan keberangkatan sebelum melapor ke Admin.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="tutupModalBatal()" class="py-3 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs hover:bg-gray-200 transition">
+                    Tidak Jadi
+                </button>
+                <button onclick="konfirmasiBatalOrderan()" class="py-3 rounded-xl bg-red-600 text-white font-bold text-xs hover:bg-red-700 shadow-md transition">
+                    Ya, Batalkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFIKASI DRIVER                    -->
+    <!-- ========================================== -->
+    <div id="toastDriver" class="hidden fixed top-5 left-1/2 -translate-x-1/2 w-[90%] max-w-[420px] bg-gray-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-2xl z-[120] flex items-center gap-2.5">
+        <i id="toastDriverIcon" class="fas fa-info-circle text-yellow-400 text-base"></i>
+        <span id="toastDriverPesan">Notifikasi</span>
+    </div>
+
+</div>
+
+<!-- KODE FIREBASE -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD3LNakfEQDlpwp1RC4OBsF6GoEQ934ERo",
+        authDomain: "mobil-online-spps.firebaseapp.com",
+        databaseURL: "https://mobil-online-spps-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "mobil-online-spps",
+        storageBucket: "mobil-online-spps.firebasestorage.app",
+        messagingSenderId: "1050149242293",
+        appId: "1:1050149242293:web:ecbc568efd37e5090445fc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    
+    const NOMOR_WA_ADMIN = "6282122227535";
+
+    window.formatRupiah = function(angka) { return "Rp " + Number(angka).toLocaleString('id-ID'); };
+
+    function escapeHtml(teks) {
+        if (!teks) return "";
+        return String(teks)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    let profilDriver = JSON.parse(localStorage.getItem('profilDriverMOSP'));
+    let orderanAktif = JSON.parse(localStorage.getItem('orderanAktifMOSP')) || { idOrder: "", jemput: "", tujuan: "", tarif: 0, potongan: 0 };
+    let globalOrdersMap = {};
+    let pendingOrderKey = null;
+    let timeoutToastDriver;
+
+    window.tampilkanToast = function(pesan, tipe = 'info') {
+        const toast = document.getElementById('toastDriver');
+        const icon = document.getElementById('toastDriverIcon');
+        document.getElementById('toastDriverPesan').innerText = pesan;
+        if (tipe === 'sukses') {
+            icon.className = "fas fa-check-circle text-green-400 text-base";
+        } else if (tipe === 'error') {
+            icon.className = "fas fa-exclamation-circle text-red-400 text-base";
+        } else {
+            icon.className = "fas fa-info-circle text-yellow-400 text-base";
         }
-    </script>
+        toast.classList.remove('hidden');
+        clearTimeout(timeoutToastDriver);
+        timeoutToastDriver = setTimeout(() => { toast.classList.add('hidden'); }, 3500);
+    };
+
+    window.cekSistemAuth = function() {
+        if (!profilDriver) {
+            document.getElementById('view-register').classList.remove('hidden');
+            document.getElementById('view-bursa').classList.add('hidden');
+            document.getElementById('view-aktif').classList.add('hidden');
+            document.getElementById('view-dompet').classList.add('hidden');
+        } else {
+            document.getElementById('view-register').classList.add('hidden');
+            document.getElementById('view-dompet').classList.add('hidden');
+            document.getElementById('headerNamaDriver').innerText = `Mitra Aktif: ${profilDriver.inisial || profilDriver.namaLengkap} (Kendaraan: ${profilDriver.plat})`;
+            
+            if (orderanAktif && orderanAktif.idOrder) {
+                document.getElementById('view-bursa').classList.add('hidden');
+                document.getElementById('view-aktif').classList.remove('hidden');
+                
+                document.getElementById('aktifJemput').innerText = orderanAktif.jemput;
+                document.getElementById('aktifTujuan').innerText = orderanAktif.tujuan;
+                document.getElementById('aktifTarif').innerText = window.formatRupiah(orderanAktif.tarif);
+                document.getElementById('aktifPotongan').innerText = "- " + window.formatRupiah(orderanAktif.potongan);
+                document.getElementById('aktifBersih').innerText = window.formatRupiah(orderanAktif.tarif - orderanAktif.potongan);
+
+                let tipeStr = orderanAktif.tipe || "Sekali Jalan";
+                let isPP = tipeStr.toLowerCase().includes("pulang pergi") || tipeStr.toLowerCase().includes("pp");
+                let badgeAktif = document.getElementById('aktifTipeBadge');
+                badgeAktif.innerText = tipeStr;
+                badgeAktif.className = isPP
+                    ? "text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-orange-100 text-orange-700"
+                    : "text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-100 text-blue-700";
+
+                document.getElementById('aktifJarak').innerText = orderanAktif.jarak || "-";
+                document.getElementById('aktifPenumpang').innerText = orderanAktif.penumpang || "-";
+                document.getElementById('aktifWaktuJemput').innerText = orderanAktif.waktuJemput || "Sekarang (Langsung Jemput)";
+
+                if (orderanAktif.jadwalPulang) {
+                    document.getElementById('aktifBarisPulang').classList.remove('hidden');
+                    document.getElementById('aktifJadwalPulang').innerText = orderanAktif.jadwalPulang;
+                } else {
+                    document.getElementById('aktifBarisPulang').classList.add('hidden');
+                }
+
+                if (orderanAktif.catatan && orderanAktif.catatan !== "-") {
+                    document.getElementById('aktifBoxCatatan').classList.remove('hidden');
+                    document.getElementById('aktifCatatan').innerText = orderanAktif.catatan;
+                } else {
+                    document.getElementById('aktifBoxCatatan').classList.add('hidden');
+                }
+
+                // Tampilkan nomor WA pelanggan jika tersedia (hanya di driver terpilih)
+                if (orderanAktif.noWaPelanggan) {
+                    document.getElementById('boxKontakPelanggan').classList.remove('hidden');
+                    document.getElementById('aktifNoWaPelanggan').innerText = orderanAktif.noWaPelanggan;
+                } else {
+                    document.getElementById('boxKontakPelanggan').classList.add('hidden');
+                }
+            } else {
+                document.getElementById('view-bursa').classList.remove('hidden');
+                document.getElementById('view-aktif').classList.add('hidden');
+            }
+        }
+    };
+
+    window.chatPelangganWA = function() {
+        if (!orderanAktif || !orderanAktif.noWaPelanggan) {
+            window.tampilkanToast("Nomor WA pelanggan tidak tersedia.", "error");
+            return;
+        }
+        let nomor = String(orderanAktif.noWaPelanggan).replace(/[^0-9]/g, '');
+        if (nomor.startsWith('0')) {
+            nomor = '62' + nomor.substring(1);
+        } else if (nomor.startsWith('8')) {
+            nomor = '62' + nomor;
+        }
+        const pesanOtomatis = "Halo, saya driver Mobil Online yang akan menjemput anda";
+        window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesanOtomatis)}`, '_blank');
+    };
+
+    window.simpanRegistrasi = function() {
+        let n = document.getElementById('regNama').value.trim();
+        let i = document.getElementById('regInisial').value.trim();
+        let m = document.getElementById('regMobil').value.trim();
+        let p = document.getElementById('regPlat').value.trim();
+
+        if(!n || !i || !m || !p) { window.tampilkanToast("Mohon lengkapi semua data pendaftaran!", "error"); return; }
+
+        profilDriver = { namaLengkap: n, inisial: i, mobil: m, plat: p.toUpperCase() };
+        localStorage.setItem('profilDriverMOSP', JSON.stringify(profilDriver));
+
+        const pRef = push(ref(db, 'daftar_driver'));
+        set(pRef, { namaLengkap: n, inisial: i, mobil: m, plat: p.toUpperCase(), waktuDaftar: new Date().getTime() });
+        window.tampilkanToast("Pendaftaran Berhasil! Selamat berburu orderan.", "sukses");
+        window.cekSistemAuth();
+    };
+
+    window.cekSistemAuth();
+
+    window.bukaKonfirmasiOrder = function(idOrder) {
+        const order = globalOrdersMap[idOrder];
+        if (!order) {
+            window.tampilkanToast("Orderan sudah tidak tersedia.", "error");
+            return;
+        }
+        pendingOrderKey = idOrder;
+
+        const tipeOrder = order.tipe || "Sekali Jalan";
+        const isPP = tipeOrder.toLowerCase().includes("pulang pergi") || tipeOrder.toLowerCase().includes("pp");
+        const waktuJemput = order.waktuJemput || "Sekarang (Langsung Jemput)";
+        const isTerjadwal = !waktuJemput.toLowerCase().includes("sekarang");
+        const tarifAngka = parseInt(order.tarif) || 0;
+        const bersihDriver = tarifAngka - (tarifAngka * 0.10);
+
+        const konfHeader = document.getElementById('konfHeader');
+        konfHeader.className = isPP
+            ? "bg-gradient-to-r from-orange-600 to-red-600 text-white p-4 text-center sticky top-0 z-10"
+            : "bg-gradient-to-r from-blue-700 to-indigo-700 text-white p-4 text-center sticky top-0 z-10";
+
+        const konfTipe = document.getElementById('konfTipe');
+        konfTipe.innerText = isPP ? "🔄 " + tipeOrder : "➡️ " + tipeOrder;
+        konfTipe.className = isPP ? "text-sm font-black text-orange-700 uppercase" : "text-sm font-black text-blue-700 uppercase";
+
+        const badgeJadwal = document.getElementById('konfBadgeJadwal');
+        if (isTerjadwal) {
+            badgeJadwal.innerText = "📅 BOOKING TERJADWAL";
+            badgeJadwal.className = "text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-purple-600 text-white";
+            document.getElementById('konfBoxWaktu').className = "col-span-2 bg-purple-50 border-2 border-purple-400 rounded-2xl p-3";
+        } else {
+            badgeJadwal.innerText = "⚡ JEMPUT SEKARANG";
+            badgeJadwal.className = "text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-600 text-white";
+            document.getElementById('konfBoxWaktu').className = "col-span-2 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3";
+        }
+
+        document.getElementById('konfWaktuJemput').innerText = waktuJemput;
+
+        if (order.jadwalPulang) {
+            document.getElementById('konfBoxPulang').classList.remove('hidden');
+            document.getElementById('konfJadwalPulang').innerText = order.jadwalPulang;
+        } else {
+            document.getElementById('konfBoxPulang').classList.add('hidden');
+        }
+
+        document.getElementById('konfPenumpang').innerText = order.penumpang || "-";
+        document.getElementById('konfJarak').innerText = (order.jarak || "-") + " KM";
+        document.getElementById('konfJemput').innerText = order.jemput || "-";
+        document.getElementById('konfTujuan').innerText = order.tujuan || "-";
+
+        const boxCatatan = document.getElementById('konfBoxCatatan');
+        if (order.catatan && order.catatan !== "-") {
+            boxCatatan.className = "bg-amber-50 border-2 border-amber-400 rounded-2xl p-3";
+            document.getElementById('konfCatatan').innerText = order.catatan;
+        } else {
+            boxCatatan.className = "bg-gray-50 border border-gray-200 rounded-2xl p-3";
+            document.getElementById('konfCatatan').innerText = "Tidak ada catatan khusus dari penumpang.";
+        }
+
+        document.getElementById('konfTarifTotal').innerText = window.formatRupiah(tarifAngka);
+        document.getElementById('konfBersih').innerText = window.formatRupiah(bersihDriver);
+
+        document.getElementById('cekPahamOrder').checked = false;
+        window.toggleTombolKonfirmasi();
+
+        document.getElementById('modalKonfirmasiOrder').classList.remove('hidden');
+    };
+
+    window.tutupKonfirmasiOrder = function() {
+        document.getElementById('modalKonfirmasiOrder').classList.add('hidden');
+        pendingOrderKey = null;
+    };
+
+    window.toggleTombolKonfirmasi = function() {
+        const checked = document.getElementById('cekPahamOrder').checked;
+        const btn = document.getElementById('btnKonfirmasiLanjutWA');
+        const box = document.getElementById('boxCentangPaham');
+
+        if (checked) {
+            btn.disabled = false;
+            btn.className = "w-full bg-green-500 hover:bg-green-600 text-white font-black py-3.5 rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer";
+            btn.innerHTML = `<i class="fab fa-whatsapp text-xl"></i> SAYA PAHAM, LANJUT AMBIL KE WA`;
+            box.className = "flex items-start gap-3 p-3.5 rounded-2xl border-2 border-green-500 bg-green-50 cursor-pointer transition-all select-none";
+        } else {
+            btn.disabled = true;
+            btn.className = "w-full bg-gray-300 text-gray-500 font-black py-3.5 rounded-xl cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm";
+            btn.innerHTML = `<i class="fas fa-lock"></i> CENTANG KOTAK DI ATAS DULU`;
+            box.className = "flex items-start gap-3 p-3.5 rounded-2xl border-2 border-red-300 bg-red-50 cursor-pointer transition-all select-none";
+        }
+    };
+
+    window.eksekusiMinatOrderan = function() {
+        if (!pendingOrderKey || !globalOrdersMap[pendingOrderKey]) return;
+        const idOrder = pendingOrderKey;
+        const order = globalOrdersMap[idOrder];
+        const tarifAngka = parseInt(order.tarif) || 0;
+        const tipe = order.tipe || "Sekali Jalan";
+        const waktuJemput = order.waktuJemput || "Sekarang (Langsung Jemput)";
+        const barisPulang = order.jadwalPulang ? `\nJadwal Pulang: ${order.jadwalPulang}` : "";
+        const barisCatatan = (order.catatan && order.catatan !== "-") ? `\nCatatan: ${order.catatan}` : "";
+
+        window.tutupKonfirmasiOrder();
+
+        const pelamarRef = push(ref(db, `orderan_aktif/${idOrder}/pelamar`));
+        set(pelamarRef, { 
+            nama: profilDriver.namaLengkap, 
+            inisial: profilDriver.inisial 
+        }).then(() => {
+            let teksDriver = `*HALO ADMIN, SAYA MINAT ORDERAN INI!*\n(Saya sudah baca detail & siap melayani)\n\nTipe: ${tipe}\nJemput: ${order.jemput}\nTujuan: ${order.tujuan}\nWaktu Jemput: ${waktuJemput}${barisPulang}\nPenumpang: ${order.penumpang || "-"}${barisCatatan}\nTarif: ${window.formatRupiah(tarifAngka)}\n\nDriver: ${profilDriver.inisial}\nMobil: ${profilDriver.mobil}\nPlat: ${profilDriver.plat}\n\nMohon di-ACC jika disetujui.`;
+            window.open(`https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(teksDriver)}`, '_blank');
+        });
+    };
+
+    window.batalkanOrderanWA = function() {
+        document.getElementById('modalKonfirmasiBatal').classList.remove('hidden');
+    };
+
+    window.tutupModalBatal = function() {
+        document.getElementById('modalKonfirmasiBatal').classList.add('hidden');
+    };
+
+    window.konfirmasiBatalOrderan = function() {
+        window.tutupModalBatal();
+        const laporanRef = push(ref(db, 'laporan_selesai'));
+        set(laporanRef, {
+            jemput: orderanAktif.jemput,
+            tujuan: orderanAktif.tujuan,
+            tarif: orderanAktif.tarif,
+            potongan: orderanAktif.potongan,
+            status: 'batal',
+            driverNama: profilDriver.namaLengkap,
+            driverInisial: profilDriver.inisial,
+            waktu: new Date().getTime()
+        }).then(() => {
+            if (orderanAktif.idOrder) remove(ref(db, 'orderan_aktif/' + orderanAktif.idOrder));
+            let ruteBatal = orderanAktif.tujuan;
+            orderanAktif = { idOrder: "", jemput: "", tujuan: "", tarif: 0, potongan: 0 };
+            localStorage.removeItem('orderanAktifMOSP');
+            
+            let teksBatal = `*LAPORAN ORDERAN DICANCEL*\n\nLapor Admin, orderan ke arah ${ruteBatal} TELAH DIBATALKAN oleh penumpang.\n\n(Dari Driver: ${profilDriver.inisial})`;
+            window.open(`https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(teksBatal)}`, '_blank');
+            window.cekSistemAuth();
+        });
+    };
+
+    window.bukaModalQris = function() {
+        let pot = orderanAktif.potongan || 0;
+        document.getElementById('teksNominalQris').innerText = window.formatRupiah(pot);
+        document.getElementById('modalQris').classList.remove('hidden');
+    };
+
+    window.tutupModalQris = function() {
+        document.getElementById('modalQris').classList.add('hidden');
+    };
+
+    window.prosesSelesaiWA = function(statusPembayaran) {
+        window.tutupModalQris();
+        
+        const laporanRef = push(ref(db, 'laporan_selesai'));
+        set(laporanRef, {
+            jemput: orderanAktif.jemput,
+            tujuan: orderanAktif.tujuan,
+            tarif: orderanAktif.tarif,
+            potongan: orderanAktif.potongan,
+            status: 'sukses',
+            statusTransfer: statusPembayaran,
+            driverNama: profilDriver.namaLengkap,
+            driverInisial: profilDriver.inisial,
+            waktu: new Date().getTime()
+        }).then(() => {
+            if (orderanAktif.idOrder) remove(ref(db, 'orderan_aktif/' + orderanAktif.idOrder));
+            
+            let ruteSukses = orderanAktif.tujuan;
+            let potSukses = orderanAktif.potongan || 0;
+            
+            orderanAktif = { idOrder: "", jemput: "", tujuan: "", tarif: 0, potongan: 0 };
+            localStorage.removeItem('orderanAktifMOSP');
+
+            let teksSelesai = `*LAPORAN ORDERAN SELESAI*\n\nTujuan Akhir: ${ruteSukses}\nPotongan Admin: Rp ${potSukses.toLocaleString('id-ID')}\nStatus Pembayaran: *${statusPembayaran}*\n\n(Dari Driver: ${profilDriver.inisial})`;
+            window.open(`https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(teksSelesai)}`, '_blank');
+            
+            window.cekSistemAuth();
+        });
+    };
+
+    window.bukaDompet = function() {
+        document.getElementById('view-bursa').classList.add('hidden');
+        document.getElementById('view-dompet').classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+    window.tutupDompet = function() {
+        document.getElementById('view-dompet').classList.add('hidden');
+        document.getElementById('view-bursa').classList.remove('hidden');
+    }
+
+    onValue(ref(db, 'laporan_selesai'), (snapshot) => {
+        if (!profilDriver) return;
+        const data = snapshot.val();
+        let bersihHari = 0, bersihBulan = 0, bersihTahun = 0;
+        const now = new Date();
+        const containerRiwayat = document.getElementById('dompetRiwayatList');
+        if(containerRiwayat) containerRiwayat.innerHTML = '';
+        let adaRiwayat = false; let arrRiwayat = [];
+
+        if (data) {
+            Object.keys(data).forEach(key => {
+                let trx = data[key];
+                if (trx.driverNama === profilDriver.namaLengkap) {
+                    adaRiwayat = true;
+                    arrRiwayat.push(trx);
+                    if (trx.status !== 'batal') {
+                        let d = new Date(trx.waktu);
+                        let bersihOrderan = parseInt(trx.tarif) - parseInt(trx.potongan);
+                        if(d.toDateString() === now.toDateString()) bersihHari += bersihOrderan;
+                        if(d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) bersihBulan += bersihOrderan;
+                        if(d.getFullYear() === now.getFullYear()) bersihTahun += bersihOrderan;
+                    }
+                }
+            });
+
+            document.getElementById('dompetHariIni').innerText = formatRupiah(bersihHari);
+            document.getElementById('dompetBulanIni').innerText = formatRupiah(bersihBulan);
+            document.getElementById('dompetTahunIni').innerText = formatRupiah(bersihTahun);
+
+            arrRiwayat.sort((a, b) => b.waktu - a.waktu).forEach(trx => {
+                let d = new Date(trx.waktu);
+                let wkt = d.toLocaleDateString('id-ID') + ' ' + d.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
+                let bgWarna = trx.status === 'batal' ? 'bg-red-50 border-red-200 opacity-70' : 'bg-white border-gray-200';
+                let badge = trx.status === 'batal' ? '<span class="text-[9px] bg-red-100 text-red-600 px-2 py-1 rounded font-bold">BATAL</span>' : '<span class="text-[9px] bg-green-100 text-green-600 px-2 py-1 rounded font-bold">SUKSES</span>';
+                
+                if(containerRiwayat) containerRiwayat.innerHTML += `
+                <div class="${bgWarna} border rounded-lg p-3 shadow-sm relative">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex-1 pr-2">
+                            <p class="text-[10px] text-gray-500 mb-0.5">${wkt}</p>
+                            <p class="text-xs font-semibold text-gray-800 line-clamp-1">${trx.jemput} ➔ ${trx.tujuan}</p>
+                        </div>
+                        <div>${badge}</div>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-gray-100 border-dashed pt-2 mt-1">
+                        <p class="text-[10px] text-gray-500 font-bold">Tarif: Rp ${Number(trx.tarif).toLocaleString('id-ID')}</p>
+                        <p class="text-[11px] font-black ${trx.status === 'batal' ? 'text-gray-400 line-through' : 'text-green-600'}">+ Rp ${Number(trx.tarif - trx.potongan).toLocaleString('id-ID')}</p>
+                    </div>
+                </div>`;
+            });
+            if(!adaRiwayat && containerRiwayat) containerRiwayat.innerHTML = '<p class="text-xs text-gray-400 text-center italic py-4">Anda belum memiliki riwayat perjalanan.</p>';
+        }
+    });
+
+    onValue(ref(db, 'orderan_aktif'), (snapshot) => {
+        if (!profilDriver) return;
+        const data = snapshot.val();
+        globalOrdersMap = data || {};
+        const container = document.getElementById('daftarOrderanDriver');
+        if(container) container.innerHTML = ''; 
+
+        if (data) {
+            const daftarKeys = Object.keys(data).reverse(); 
+            let adaOrderanTampil = false;
+
+            daftarKeys.forEach(key => {
+                let order = data[key];
+                let tarifAngka = parseInt(order.tarif);
+                let potonganAdmin = tarifAngka * 0.10;
+                let bersihDriver = tarifAngka - potonganAdmin;
+                let tipeOrder = order.tipe || "Sekali Jalan";
+                let waktuJemputOrder = order.waktuJemput || "Sekarang (Langsung Jemput)";
+                let isPP = tipeOrder.toLowerCase().includes("pulang pergi") || tipeOrder.toLowerCase().includes("pp");
+                let isTerjadwal = !waktuJemputOrder.toLowerCase().includes("sekarang");
+
+                if (order.status === 'ditugaskan' && order.pemenang === profilDriver.namaLengkap && orderanAktif.idOrder !== key) {
+                    orderanAktif = {
+                        idOrder: key,
+                        tipe: tipeOrder,
+                        jemput: order.jemput,
+                        tujuan: order.tujuan,
+                        jarak: order.jarak || "-",
+                        waktuJemput: waktuJemputOrder,
+                        jadwalPulang: order.jadwalPulang || "",
+                        penumpang: order.penumpang || "-",
+                        noWaPelanggan: order.noWaPelanggan || "",
+                        catatan: order.catatan || "-",
+                        tarif: tarifAngka,
+                        potongan: potonganAdmin
+                    };
+                    localStorage.setItem('orderanAktifMOSP', JSON.stringify(orderanAktif));
+                    window.cekSistemAuth();
+                    return; 
+                }
+
+                let isPelamar = false;
+                if (order.pelamar) {
+                    Object.values(order.pelamar).forEach(p => { if (p.nama === profilDriver.namaLengkap) isPelamar = true; });
+                }
+
+                let buttonHTML = ""; let extraClass = "";
+
+                if (order.status === 'menunggu') {
+                    adaOrderanTampil = true;
+                    if (isPelamar) {
+                        buttonHTML = `<button disabled class="w-full bg-yellow-500 text-white font-bold py-3.5 rounded-xl opacity-90 flex justify-center items-center gap-2 shadow-inner"><i class="fas fa-hourglass-half fa-spin"></i> MENUNGGU ACC ADMIN...</button>`;
+                    } else {
+                        buttonHTML = `<button onclick="bukaKonfirmasiOrder('${key}')" class="w-full ${isPP ? 'bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700' : 'bg-blue-600 hover:bg-blue-700'} text-white font-black py-3.5 rounded-xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 tracking-wide"><i class="fas fa-eye"></i> CEK DETAIL &amp; MINAT ORDERAN</button>`;
+                    }
+                } else if (order.status === 'ditugaskan' && order.pemenang !== profilDriver.namaLengkap) {
+                    adaOrderanTampil = true; extraClass = "opacity-60 grayscale";
+                    buttonHTML = `<div class="w-full bg-gray-300 text-gray-600 font-bold py-3.5 rounded-xl text-center flex items-center justify-center gap-2 shadow-inner"><i class="fas fa-lock"></i> DIAMBIL OLEH: ${escapeHtml(order.pemenangInisial)}</div>`;
+                }
+
+                if(container && (order.status === 'menunggu' || (order.status === 'ditugaskan' && order.pemenang !== profilDriver.namaLengkap))) {
+                    let headerBg = order.status === 'ditugaskan'
+                        ? 'bg-gray-500'
+                        : (isPP ? 'bg-gradient-to-r from-orange-500 to-red-600' : 'bg-gradient-to-r from-blue-600 to-indigo-700');
+
+                    let badgeWaktuBanner = isTerjadwal
+                        ? `<span class="bg-yellow-300 text-gray-900 text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm animate-pulse"><i class="fas fa-calendar-alt mr-1"></i>BOOKING</span>`
+                        : `<span class="bg-white/20 text-white text-[10px] font-black px-2.5 py-1 rounded-full border border-white/30"><i class="fas fa-bolt mr-1 text-yellow-300"></i>SEKARANG</span>`;
+
+                    container.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-lg border-2 ${isPP ? 'border-orange-300' : 'border-gray-200'} overflow-hidden relative mb-5 ${extraClass}">
+                        
+                        <div class="${headerBg} text-white px-4 py-2.5 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fas ${isPP ? 'fa-exchange-alt' : 'fa-arrow-right'} text-sm"></i>
+                                <span class="text-xs font-black uppercase tracking-wider">${escapeHtml(tipeOrder)}</span>
+                            </div>
+                            ${badgeWaktuBanner}
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border-b border-gray-200 space-y-2">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="${isTerjadwal ? 'bg-purple-100 border-purple-300 text-purple-900' : 'bg-white border-gray-200 text-gray-800'} border rounded-xl p-2 text-center col-span-3 flex items-center justify-between px-3">
+                                    <span class="text-[10px] font-bold uppercase ${isTerjadwal ? 'text-purple-700' : 'text-gray-500'}"><i class="fas fa-clock mr-1"></i>Jam Jemput</span>
+                                    <span class="text-xs font-black text-right">${escapeHtml(waktuJemputOrder)}</span>
+                                </div>
+
+                                ${order.jadwalPulang ? `
+                                <div class="col-span-3 bg-orange-100 border-2 border-orange-300 text-orange-950 rounded-xl p-2 px-3 flex items-center justify-between">
+                                    <span class="text-[10px] font-black uppercase text-orange-700"><i class="fas fa-undo-alt mr-1"></i>Jam Pulang (PP)</span>
+                                    <span class="text-xs font-black text-right">${escapeHtml(order.jadwalPulang)}</span>
+                                </div>` : ''}
+
+                                <div class="col-span-2 bg-white border border-gray-200 rounded-xl p-2 flex items-center justify-center gap-2">
+                                    <i class="fas fa-users text-green-600 text-sm"></i>
+                                    <span class="text-xs font-black text-gray-800">${escapeHtml(order.penumpang || '-')}</span>
+                                </div>
+                                <div class="col-span-1 bg-white border border-gray-200 rounded-xl p-2 flex items-center justify-center gap-1.5">
+                                    <i class="fas fa-route text-blue-500 text-xs"></i>
+                                    <span class="text-xs font-black text-gray-800">${escapeHtml(order.jarak || '-')} KM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 relative">
+                            <div class="flex items-start gap-3 mb-3">
+                                <div class="flex flex-col items-center mt-1">
+                                    <span class="w-3 h-3 rounded-full bg-blue-500 ring-4 ring-blue-100"></span>
+                                    <span class="w-0.5 h-8 bg-gray-300 border-l border-dashed my-1"></span>
+                                    <span class="w-3 h-3 rounded-full bg-red-500 ring-4 ring-red-100"></span>
+                                </div>
+                                <div class="flex-1 space-y-3">
+                                    <div>
+                                        <p class="text-[10px] text-blue-600 font-black uppercase tracking-wider">Titik Jemput</p>
+                                        <p class="font-bold text-gray-900 text-sm leading-snug">${escapeHtml(order.jemput)}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-red-600 font-black uppercase tracking-wider">Tujuan Antar</p>
+                                        <p class="font-bold text-gray-900 text-sm leading-snug">${escapeHtml(order.tujuan)}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${order.catatan && order.catatan !== '-' ? `
+                            <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3 mt-2 shadow-sm">
+                                <p class="text-[10px] font-black text-amber-800 uppercase mb-0.5"><i class="fas fa-bullhorn mr-1"></i> Pesan Penting Penumpang:</p>
+                                <p class="text-xs font-bold text-gray-900 whitespace-pre-line leading-snug">${escapeHtml(order.catatan)}</p>
+                            </div>` : ''}
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-t border-green-100 px-4 py-3 flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] font-black text-green-700 uppercase block">Bersih Driver (90%)</span>
+                                <span class="text-[10px] text-gray-500">Tagih ke penumpang: <strong>${window.formatRupiah(tarifAngka)}</strong></span>
+                            </div>
+                            <span class="text-2xl font-black text-green-600 tracking-tight">${window.formatRupiah(bersihDriver)}</span>
+                        </div>
+                        <div class="p-3 bg-gray-50 border-t border-gray-100">
+                            ${buttonHTML}
+                        </div>
+                    </div>`;
+                }
+            });
+
+            if(!adaOrderanTampil && container) {
+                container.innerHTML = `
+                <div class="text-center py-10">
+                    <i class="fas fa-coffee text-4xl text-gray-300 mb-3 block"></i>
+                    <p class="text-sm text-gray-500 font-medium">Bursa orderan sedang sepi.</p>
+                </div>`;
+            }
+        } else {
+            if(container) container.innerHTML = `
+            <div class="text-center py-10">
+                <i class="fas fa-coffee text-4xl text-gray-300 mb-3 block"></i>
+                <p class="text-sm text-gray-500 font-medium">Bursa orderan sedang sepi.</p>
+            </div>`;
+        }
+    });
+
+</script>
 </body>
 </html>
+```
