@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -297,9 +298,9 @@
         
         let latJemput = null, lonJemput = null, latTujuan = null, lonTujuan = null;
         let jarakTotalKM = 0, tarifSekaliJalan = 0, tarifTotalRp = 0;
-        let tipePerjalanan = 'sekali'; // 'sekali' atau 'pp'
-        let modeJemput = 'sekarang';   // 'sekarang' atau 'jadwal'
-        let modePulang = 'jadwal';     // 'jadwal' atau 'fleksibel'
+        let tipePerjalanan = 'sekali';
+        let modeJemput = 'sekarang';
+        let modePulang = 'jadwal';
         let jumlahPenumpang = 1;
         let timeoutPencarian, timeoutToast;
 
@@ -334,7 +335,6 @@
             if (tarifSekaliJalan <= 0) {
                 tarifTotalRp = 0;
             } else {
-                // Rumus Pulang Pergi: 2x tarif sekali jalan (bisa diubah jika ingin diskon)
                 tarifTotalRp = (tipePerjalanan === 'pp') ? (tarifSekaliJalan * 2) : tarifSekaliJalan;
             }
             document.getElementById('tampilanTarif').innerText = formatRupiah(tarifTotalRp);
@@ -349,7 +349,6 @@
                 return;
             }
 
-            // Isi ringkasan di halaman Step 2
             document.getElementById('ringkasanJemput').innerText = jemput;
             document.getElementById('ringkasanTujuan').innerText = tujuan;
             document.getElementById('ringkasanTarif').innerText = formatRupiah(tarifTotalRp);
@@ -365,7 +364,6 @@
                 document.getElementById('sectionWaktuPulang').classList.add('hidden');
             }
 
-            // Set tanggal default hari ini jika masih kosong
             const hariIni = new Date().toISOString().split('T')[0];
             if (!document.getElementById('tglJemput').value) document.getElementById('tglJemput').value = hariIni;
             if (!document.getElementById('tglPulang').value) document.getElementById('tglPulang').value = hariIni;
@@ -466,8 +464,6 @@
 
             timeoutPencarian = setTimeout(async () => {
                 try {
-                    // MENGGUNAKAN MESIN PINTAR BARU (PHOTON KOMOOT)
-                    // Koordinat Sidrap dimasukkan agar AI memprioritaskan area lokal Anda
                     const latSidrap = -3.9351;
                     const lonSidrap = 119.7718;
                     const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lat=${latSidrap}&lon=${lonSidrap}&limit=5`;
@@ -482,7 +478,6 @@
                             const lat = place.geometry.coordinates[1];
                             const lon = place.geometry.coordinates[0];
                             
-                            // Merapikan nama tempat
                             let namaUtama = prop.name || prop.street || "";
                             let namaDaerah = prop.city || prop.county || prop.state || "";
                             let namaSingkat = namaUtama ? `${namaUtama}, ${namaDaerah}` : namaDaerah;
@@ -531,24 +526,18 @@
                     document.getElementById('tampilanJarak').innerText = jarakKM;
                     document.getElementById('statusPeta').innerHTML = '<i class="fas fa-check-circle text-green-600"></i> Jarak ditemukan';
                     
-                    // === LOGIKA TARIF BARU ===
                     let hitungTarif = 0;
-                    
                     if (jarakTotalKM <= 5) {
-                        // Jarak sampai 5 KM dihitung 5.500/KM
                         hitungTarif = jarakTotalKM * 5500;
                     } else {
-                        // Jarak lebih dari 5 KM: 5 KM pertama 5.500, sisanya 5.700
                         hitungTarif = (5 * 5500) + ((jarakTotalKM - 5) * 5700);
                     }
 
-                    // Terapkan Tarif Minimum Rp 20.000
                     if (hitungTarif < 20000) {
                         tarifSekaliJalan = 20000;
                     } else {
-                        tarifSekaliJalan = Math.round(hitungTarif); // Dibulatkan agar rapi
+                        tarifSekaliJalan = Math.round(hitungTarif);
                     }
-                    // =========================
 
                     updateTampilanTarif();
                 }
@@ -602,7 +591,6 @@
                 return;
             }
 
-            // Validasi & Susun Teks Waktu Jemput
             let teksWaktuJemput = "Sekarang (Langsung Jemput)";
             if (modeJemput === 'jadwal') {
                 let tglJ = document.getElementById('tglJemput').value;
@@ -614,7 +602,6 @@
                 teksWaktuJemput = `${formatTanggalIndo(tglJ)} pukul ${jamJ} WITA`;
             }
 
-            // Validasi & Susun Teks Waktu Pulang (jika PP)
             let barisPulang = "";
             if (tipePerjalanan === 'pp') {
                 if (modePulang === 'jadwal') {
@@ -659,3 +646,4 @@ Mohon dicarikan driver.`;
     </script>
 </body>
 </html>
+```
